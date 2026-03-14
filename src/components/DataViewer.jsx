@@ -13,6 +13,23 @@ function DataViewer({ onNavigate }) {
   const [deleting, setDeleting] = useState(false)
   const [exporting, setExporting] = useState(false)
 
+  const convertToKhmerNumerals = (text) => {
+    const arabicToKhmer = {
+      '0': '០',
+      '1': '១',
+      '2': '២',
+      '3': '៣',
+      '4': '៤',
+      '5': '៥',
+      '6': '៦',
+      '7': '៧',
+      '8': '៨',
+      '9': '៩'
+    }
+
+    return String(text).replace(/[0-9]/g, (digit) => arabicToKhmer[digit])
+  }
+
   const itemsPerPage = 10
 
   useEffect(() => {
@@ -155,7 +172,7 @@ function DataViewer({ onNavigate }) {
                   <tr key={item.id}>
                     <td className="id-cell">#{item.id}</td>
                     <td className="label-cell">
-                      <span className="label-badge">{item.label}</span>
+                      <span className="label-badge">{convertToKhmerNumerals(item.label)}</span>
                     </td>
                     <td>
                       <span
@@ -282,7 +299,7 @@ function DrawingDetail({ drawing, onClose }) {
         <div className="detail-grid">
           <div className="detail-item">
             <label>Number Drawn</label>
-            <div className="detail-value large">{drawing.label}</div>
+            <div className="detail-value large">{convertToKhmerNumerals(drawing.label)}</div>
           </div>
           
           <div className="detail-item">
