@@ -85,16 +85,17 @@ function DrawingCanvas({ task, onSubmit }) {
 
   return (
     <div className="drawing-section">
-      <canvas
-        ref={canvasRef}
-        width={400}
-        height={400}
-        onMouseDown={startDrawing}
-        onMouseMove={draw}
-        onMouseUp={stopDrawing}
-        onMouseLeave={stopDrawing}
-        className="canvas"
-      />
+    <canvas
+      ref={canvasRef}
+      width={600}
+      height={400}
+      onPointerDown={startDrawing}
+      onPointerMove={draw}
+      onPointerUp={stopDrawing}
+      onPointerLeave={stopDrawing}
+      style={{ touchAction: 'none' }} // VERY IMPORTANT
+      className="canvas"
+    />
       <div className="canvas-info">
         <p>Strokes: {strokes.length}</p>
       </div>
