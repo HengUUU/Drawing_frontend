@@ -316,19 +316,18 @@ function DrawingDetail({ drawing, onClose }) {
         </div>
 
         <div className="coordinates-section">
-          <h3>Coordinate Data</h3>
-          <div className="coordinates-list">
-            {drawing.coordinates && drawing.coordinates.slice(0, 20).map((coord, idx) => (
-              <span key={idx} className="coordinate-item">
-                [{coord[0]}, {coord[1]}]
-              </span>
-            ))}
-            {drawing.coordinates && drawing.coordinates.length > 20 && (
-              <span className="coordinate-item more">
-                ... and {drawing.coordinates.length - 20} more points
-              </span>
-            )}
-          </div>
+          <h3>Drawing Image</h3>
+          {drawing.image_path ? (
+            <div className="drawing-preview" style={{ textAlign: 'center', marginTop: '1rem' }}>
+              <img 
+                src={`/api${drawing.image_path}`} 
+                alt="Stroke drawing" 
+                style={{ border: '1px solid #ddd', borderRadius: '8px', width: '600px', maxWidth: '100%', height: 'auto', backgroundColor: 'white' }} 
+              />
+            </div>
+          ) : (
+            <p style={{ fontStyle: 'italic', color: '#666' }}>No image available for this drawing.</p>
+          )}
         </div>
       </div>
     </div>

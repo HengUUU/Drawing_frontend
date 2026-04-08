@@ -67,11 +67,15 @@ function DrawingCanvas({ task, onSubmit }) {
     }
 
     const drawTime = (Date.now() - startTime) / 1000
-    onSubmit({
-      coordinates: strokes.flat(),
-      draw_time: drawTime,
-      stroke_count: strokes.length
-    })
+    const canvas = canvasRef.current
+    canvas.toBlob((blob) => {
+      onSubmit({
+        coordinates: strokes.flat(),
+        draw_time: drawTime,
+        stroke_count: strokes.length,
+        imageBlob: blob
+      })
+    }, 'image/png')
   }
 
   const clearCanvas = () => {

@@ -39,18 +39,18 @@ function App() {
 
   const handleSubmitDrawing = async (strokeData) => {
     try {
+      const formData = new FormData();
+      formData.append('label', currentTask.label);
+      formData.append('status', currentTask.status);
+      formData.append('coordinates_str', JSON.stringify(strokeData.coordinates));
+      formData.append('draw_time', strokeData.draw_time);
+      formData.append('stroke_count', strokeData.stroke_count);
+      formData.append('image', strokeData.imageBlob, 'drawing.png');
+
       const response = await fetch('/api/stroke-data', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          label: currentTask.label,
-          status: currentTask.status,
-          coordinates: strokeData.coordinates,
-          draw_time: strokeData.draw_time,
-          stroke_count: strokeData.stroke_count
-        })
+        // Do NOT set Content-Type header manually here; let browser set it and the boundary map
+        body: formData
       })
 
       if (response.ok) {

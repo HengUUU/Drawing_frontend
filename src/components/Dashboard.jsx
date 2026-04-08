@@ -92,8 +92,8 @@ function Dashboard({ onNavigate, onInitialize }) {
 
   const conditionMap = {
     0: 'Clean',
-    1: 'Slight Overlap',
-    2: 'Strong Overlap'
+    1: 'Slight Connected',
+    2: 'Overlap'
   }
 
   if (loading) {
